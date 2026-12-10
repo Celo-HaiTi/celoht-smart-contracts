@@ -3,26 +3,26 @@
 ## Executive Status
 
 - Repository: celoht-smart-contracts
-- Date: 2026-11-05
+- Date: 2026-12-10
 - Final status: NOT READY - ecosystem pilot remains blocked by absent integration repositories, unresolved development-tool advisories, governance custody, and independent audit requirements.
 
 ## Verification Matrix
 
-| Area                  | Status                     | Evidence                                                                                                                                                                                                                                 |
-| --------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Build                 | READY                      | `npx hardhat compile` succeeded after the final repair pass.                                                                                                                                                                             |
-| Typecheck             | READY                      | `npx tsc --noEmit` succeeded.                                                                                                                                                                                                            |
-| Tests                 | READY                      | `npm test` passed with 109 passing tests.                                                                                                                                                                                                |
-| Security              | BLOCKED FOR RELEASE        | Runtime-only audit reports 0 vulnerabilities, but full `npm audit` reports 60 development-tool advisories (1 critical, 22 high). No independent third-party audit was performed.                                                         |
-| Dependencies          | BLOCKED FOR RELEASE        | Several Hardhat/toolbox fixes require major upgrades and have not been applied. ESLint also warns that TypeScript 5.9.3 is outside its supported <5.6.0 range.                                                                           |
-| Auth                  | READY WITH CONDITIONS      | Access-control design is enforced via OpenZeppelin AccessControl and tested in the contract suite. Product-level auth is not a web app; external admins remain environment-managed.                                                      |
-| Authorization         | READY WITH CONDITIONS      | Role-gated setters and access checks are exercised by the test suite. The real deployment still requires a reviewed Safe/governance handoff for production admin custody.                                                                |
-| Database              | NOT APPLICABLE             | This repository is a smart-contract project; no application database or RLS layer exists here.                                                                                                                                           |
-| Blockchain            | VERIFIED WITH SCOPE LIMITS | `npm run check:manifest` confirmed chain ID 11142220, current code at all five addresses, and successful deployment transactions/blocks via Blockscout. This does not verify contract storage/configuration or perform a new deployment. |
-| External integrations | BLOCKED                    | Indexer, Supabase, backend API, and dApp repositories are not present in this workspace; their end-to-end integrations cannot be verified here.                                                                                          |
-| CI/CD                 | READY                      | GitHub Actions workflows enforce install, audit, compile, test, coverage, typecheck, lint, format, and secret scanning.                                                                                                                  |
-| Documentation         | READY WITH CONDITIONS      | Architecture and security docs are consistent with the contract design and the production guardrail fix. Production claims remain explicitly marked as testnet-only unless external verification is completed.                           |
-| Production deployment | NOT READY                  | The repository is code- and test-ready, but not eligible for live operational certification without the required external secrets, governance approval, and audit evidence.                                                              |
+| Area                  | Status                     | Evidence                                                                                                                                                                                                                                      |
+| --------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Build                 | READY                      | `npx hardhat compile` succeeded after the final repair pass.                                                                                                                                                                                  |
+| Typecheck             | READY                      | `npx tsc --noEmit` succeeded.                                                                                                                                                                                                                 |
+| Tests                 | READY                      | `npm test` passed with 121 passing tests.                                                                                                                                                                                                     |
+| Security              | BLOCKED FOR RELEASE        | Runtime-only audit reports 0 vulnerabilities, but full `npm audit` reports 60 development-tool advisories (1 critical, 22 high). No independent third-party audit was performed.                                                              |
+| Dependencies          | BLOCKED FOR RELEASE        | Several Hardhat/toolbox fixes require major upgrades and have not been applied. ESLint also warns that TypeScript 5.9.3 is outside its supported <5.6.0 range.                                                                                |
+| Auth                  | READY WITH CONDITIONS      | Access-control design is enforced via OpenZeppelin AccessControl and tested in the contract suite. Product-level auth is not a web app; external admins remain environment-managed.                                                           |
+| Authorization         | READY WITH CONDITIONS      | Role-gated setters and access checks are exercised by the test suite. The real deployment still requires a reviewed Safe/governance handoff for production admin custody.                                                                     |
+| Database              | NOT APPLICABLE             | This repository is a smart-contract project; no application database or RLS layer exists here.                                                                                                                                                |
+| Blockchain            | VERIFIED WITH SCOPE LIMITS | `npm run check:manifest` confirmed chain ID 11142220, current code at all five addresses, and successful deployment transactions/blocks via RPC/Blockscout. `npm run check:erc8004` also verified the Sepolia registry bytecode and bindings. |
+| External integrations | BLOCKED                    | Indexer, Supabase, backend API, and dApp repositories are not present in this workspace; their end-to-end integrations cannot be verified here.                                                                                               |
+| CI/CD                 | READY                      | GitHub Actions workflows enforce install, audit, compile, test, coverage, typecheck, lint, format, and secret scanning.                                                                                                                       |
+| Documentation         | READY WITH CONDITIONS      | Architecture and security docs are consistent with the contract design and the production guardrail fix. Production claims remain explicitly marked as testnet-only unless external verification is completed.                                |
+| Production deployment | NOT READY                  | The repository is code- and test-ready, but not eligible for live operational certification without the required external secrets, governance approval, and audit evidence.                                                                   |
 
 ## Findings
 
@@ -33,7 +33,7 @@
 - Problem: Test-only mock token contracts were previously living in the production contracts source area, creating a real production hygiene risk and violating the requirement that mock contracts must never be silently reachable or shipped as production artifacts.
 - Security/business impact: If production builds ingest the mock token contracts accidentally, the system could incorrectly appear to contain an in-network USDm or malicious-token implementation. This is a correctness and operational risk even if not directly exploitable in the current deployment chain.
 - Repair performed: Moved the mock contracts into a dedicated test-only folder and added an automated guard script at scripts/check-production-mocks.js plus the CI gate in the GitHub workflow.
-- Verification performed: `npm run guard:production-mocks` passed; `npm test` passed with 109 passing tests; `npx hardhat compile` succeeded.
+- Verification performed: `npm run guard:production-mocks` passed; `npm test` passed with 121 passing tests; `npx hardhat compile` succeeded.
 - Remaining dependency: None in the repository; the CI gate now enforces the prohibition.
 
 ### F-002

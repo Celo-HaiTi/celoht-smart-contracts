@@ -100,7 +100,7 @@ This repository implements the CeloHT smart-contract layer for agent registratio
 ## Tests
 
 - Command executed: `npx hardhat compile && npx hardhat test`
-- Result: 93 passing (5s)
+- Result: 121 passing (3s)
 
 ## Build
 

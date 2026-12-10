@@ -5,10 +5,11 @@
 Every claim in this document set uses one of these words deliberately:
 **Implemented** · **Tested** · **Deployed** · **Verified** · **Audited** · **Pending**
 
-As of 2026-09-05: contracts are **Implemented**, **Tested**, **Deployed**, and
-**Verified** on Celo Sepolia. No independent third-party audit has been
-performed, so the repository is not claimed to be **Audited** or **Mainnet
-Ready**.
+As of 2026-12-10: contracts are **Implemented**, **Tested**, **Deployed**, and
+**Verified** on Celo Sepolia. The ERC-8004 integration is compiled and tested,
+and its official registry bindings are verified read-only on Sepolia. No
+independent third-party audit has been performed, so the repository is not
+claimed to be **Audited** or **Mainnet Ready**.
 
 ## Contracts
 

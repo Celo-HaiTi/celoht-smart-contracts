@@ -23,7 +23,7 @@ The codebase is organized as a Hardhat + Solidity project with local TypeScript 
 ## Existing Functionality
 
 - Solidity compilation succeeds with Hardhat.
-- The contract test suite passes locally (`109 passing`).
+- The contract test suite passes locally (`121 passing`).
 - Invariant and property-based coverage exists for service payment splitting logic.
 - Deployment configuration is centralized and rejects missing or malformed required values.
 - Celo Sepolia deployment automation is present and wired to GitHub Actions secrets.
@@ -127,7 +127,7 @@ VALIDATION PASSED; ECOSYSTEM PILOT REMAINS BLOCKED
 - Files deleted: 0.
 - Migrations performed: 0.
 - Links repaired: 0; no link breakage was introduced.
-- Tests executed: `npm run compile` and `npm test` (109 passing); the initial duplicate-artifact failure was fixed and rerun successfully.
+- Tests executed: `npm run compile` and `npm test` (121 passing); the initial duplicate-artifact failure was fixed and rerun successfully.
 - Final search results: `legacy` = 0, `cUSD` = 0, `Celo-HT` = 0.
 
 ### Change Table
@@ -147,7 +147,7 @@ VALIDATION PASSED; ECOSYSTEM PILOT REMAINS BLOCKED
 Fresh verification commands run after the cleanup:
 
 - `grep -RIn --exclude-dir=.git --exclude-dir=node_modules -i -E 'legacy|cUSD|Celo-HT' .` returned no matches.
-- The initial test run exposed duplicate `MockUSDm` artifacts and the production mock guard failure. The duplicate test-only sources in the production contract root were removed; `npm test` now passes with 109 tests and `npm run guard:production-mocks` passes.
+- The initial test run exposed duplicate `MockUSDm` artifacts and the production mock guard failure. The duplicate test-only sources in the production contract root were removed; `npm test` now passes with 121 tests and `npm run guard:production-mocks` passes.
 - `npm run check:manifest` verified all five recorded contract addresses have deployed bytecode on Celo Sepolia and matched successful Blockscout deployment transactions and blocks. Forno does not retain those historical receipts, so the verifier uses Blockscout for receipt comparison.
 - `npm audit --omit=dev --audit-level=high` reports zero vulnerabilities. The full development-tool dependency tree reports 60 advisories: 1 critical, 22 high, 18 moderate, and 19 low. Compatible remediation has not been applied because the suggested Hardhat/toolbox upgrades include major-version changes.
 

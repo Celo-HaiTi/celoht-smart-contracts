@@ -6,19 +6,17 @@ This repository contains the smart-contract stack and operational tooling for de
 
 ## Baseline project status
 
-Existing CeloHT deployment status recorded as of 2026-09-05:
+Existing CeloHT deployment status verified as of 2026-12-10:
 
 - Hardhat compilation succeeds
-- Test suite passes: 108 tests passing
+- Test suite passes: 121 tests passing
 - Production dependency audit reports no known vulnerabilities
 - Celo Sepolia deployment is recorded in `deployments/celoSepolia.json`
 - The five deployed contracts are verified on Celo Sepolia Blockscout
+- ERC-8004 Identity and Reputation registry bytecode and bindings are verified read-only on Celo Sepolia
+- The ERC-8004 Validation Registry address has bytecode, but its Sepolia source-verification flag remains unconfirmed
 - No independent third-party audit is claimed
 - Mainnet deployment is not claimed or enabled
-
-The ERC-8004 integration was added after this baseline and has not yet been
-compiled, tested, exported, or verified with live Celo Sepolia transactions.
-The baseline results above do not validate the ERC-8004 changes.
 
 ## Core protocol principles
 
